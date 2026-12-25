@@ -202,30 +202,29 @@ details summary{cursor:pointer;color:var(--vert-2);font-weight:600}
       btn.disabled = true;
       status("wait", "Envoi en cours… Gardez cette page ouverte.", "Uploading… Keep this page open.");
       Promise.all([b64(etat.blob), shrinkImage(q("img").files[0])]).then(function (r) {
-        var x = new XMLHttpRequest();
-        x.open("POST", C.api);
-        x.setRequestHeader("Content-Type", "text/plain;charset=utf-8");
-        q("bar").hidden = false; q("bar").value = 0;
-        x.upload.onprogress = function (ev) { if (ev.lengthComputable) q("bar").value = Math.round(ev.loaded / ev.total * 100); };
-        x.onload = function () {
-          btn.disabled = false; q("bar").hidden = true;
-          var d = {}; try { d = JSON.parse(x.responseText); } catch (e) {}
-          if (d.ok) {
-            localStorage.setItem("gtm-pub", pass); $("s-pass").hidden = true;
-            status("ok", lang === "fr" ? "✓ Capsule en français publiée." : "✓ Capsule en anglais publiée.", lang === "fr" ? "✓ French episode published." : "✓ English episode published.");
-            etat.blob = null; q("chosen").hidden = true; q("preview").hidden = true; q("title").value = ""; q("desc").value = ""; q("img").value = "";
-            $("pa-" + lang).hidden = true;
-          } else if (d.error === "password") {
-            localStorage.removeItem("gtm-pub"); $("s-pass").hidden = false;
-            status("err", "Ce code n'est pas reconnu. Vérifiez-le ou demandez-en un nouveau. Votre enregistrement est gardé.", "This code is not recognised. Check it or ask for a new one. Your recording is kept.");
-          } else status("err", "La publication n'a pas marché. Votre enregistrement est gardé : réessayez dans un instant.", "Publishing did not work. Your recording is kept: try again in a moment.");
-        };
-        x.onerror = function () {
-          btn.disabled = false; q("bar").hidden = true;
-          status("err", "La connexion a été coupée. Votre enregistrement est gardé : réessayez.", "The connection dropped. Your recording is kept: try again.");
-        };
-        x.send(JSON.stringify({ action: "publish", code: pass, lang: lang, title: title, desc: q("desc").value.trim(),
-          audio: { name: etat.name, mime: etat.blob.type || "audio/mpeg", data: r[0] }, image: r[1] }));
+        // fetch simple (texte brut) : pas de demande préalable du navigateur, que le programme Google refuserait.
+        // Ne pas suivre la progression de l'envoi : cela déclenche justement cette demande préalable.
+        q("bar").hidden = false; q("bar").removeAttribute("value");
+        return fetch(C.api, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "publish", code: pass, lang: lang, title: title, desc: q("desc").value.trim(),
+            audio: { name: etat.name, mime: etat.blob.type || "audio/mpeg", data: r[0] }, image: r[1] }) })
+          .then(function (rep) { return rep.json(); })
+          .then(function (d) {
+            btn.disabled = false; q("bar").hidden = true;
+            if (d.ok) {
+              localStorage.setItem("gtm-pub", pass); $("s-pass").hidden = true;
+              status("ok", lang === "fr" ? "✓ Capsule en français publiée." : "✓ Capsule en anglais publiée.", lang === "fr" ? "✓ French episode published." : "✓ English episode published.");
+              etat.blob = null; q("chosen").hidden = true; q("preview").hidden = true; q("title").value = ""; q("desc").value = ""; q("img").value = "";
+              $("pa-" + lang).hidden = true;
+            } else if (d.error === "password") {
+              localStorage.removeItem("gtm-pub"); $("s-pass").hidden = false;
+              status("err", "Ce code n'est pas reconnu. Vérifiez-le ou demandez-en un nouveau. Votre enregistrement est gardé.", "This code is not recognised. Check it or ask for a new one. Your recording is kept.");
+            } else status("err", "La publication n'a pas marché. Votre enregistrement est gardé : réessayez dans un instant.", "Publishing did not work. Your recording is kept: try again in a moment.");
+          })
+          .catch(function () {
+            btn.disabled = false; q("bar").hidden = true;
+            status("err", "La connexion a été coupée. Votre enregistrement est gardé : réessayez.", "The connection dropped. Your recording is kept: try again.");
+          });
       });
     };
     return { setAudio: setAudio };
