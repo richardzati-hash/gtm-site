@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Espace auteur · Publier un podcast · GTM</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/gtm-config.js"></script>
+<style>
+.pub h1{margin-bottom:.1em}
+.pub .en{display:block;font-size:.85rem;font-weight:400;color:var(--gris)}
+.big{display:block;width:100%;font:inherit;font-size:1.15rem;font-weight:700;padding:18px;border-radius:16px;border:2px solid var(--vert);background:#fff;color:var(--vert);cursor:pointer;text-align:center;margin:0 0 12px}
+.big.main{background:var(--or);border-color:var(--or);color:#fff}
+.big.rec{background:#b3261e;border-color:#b3261e;color:#fff}
+.big:disabled{opacity:.55}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice .big{margin:0}
+.choice .big[aria-pressed="true"]{background:var(--vert);color:#fff}
+.step{background:#fff;border:1px solid var(--ligne);border-radius:16px;padding:18px;margin-bottom:16px}
+.step h2{font-size:1.15rem;margin-bottom:.6em}
+.step input[type=text],.step input[type=password]{width:100%;font:inherit;font-size:1.1rem;padding:14px;border:1px solid #cfc8b8;border-radius:12px}
+.chosen{background:var(--vert-clair);border-radius:12px;padding:12px;margin-top:6px;font-weight:600;color:var(--vert)}
+.timer{font-family:var(--serif);font-size:2rem;text-align:center;color:#b3261e;margin:6px 0}
+.status{font-size:1.1rem;font-weight:700;text-align:center;padding:16px;border-radius:14px;margin-top:10px}
+.status.ok{background:#e3f4e8;color:#1f7a43}.status.err{background:#fbe5e3;color:#b3261e}.status.wait{background:var(--or-clair);color:var(--vert)}
+details summary{cursor:pointer;color:var(--vert-2);font-weight:600}
+</style>
+</head>
+<body class="pub">
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="fr/podcasts.html"><img src="assets/logo.png" alt="Global Transformation Movement" width="600" height="205"></a></div></header>
+<main class="section" style="padding-top:28px">
+  <div class="wrap narrow">
+    <h1>Publier un podcast <span class="en">Publish a podcast</span></h1>
+    <p>Trois étapes, puis un bouton. <span class="en">Three steps, then one button.</span></p>
+
+    <div class="step" id="s-pass">
+      <h2>Votre code d'auteur <span class="en">Your author code</span></h2>
+      <input type="text" id="p-pass" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="GTM-XXXX-XXXX">
+      <p class="small" style="margin:.5em 0 0">Il est gardé sur ce téléphone, vous ne le taperez qu'une fois. <span class="en">It is kept on this phone, you type it only once.</span></p>
+    </div>
+
+    <div class="step">
+      <h2>1. L'audio <span class="en">The audio</span></h2>
+      <button type="button" class="big rec" id="b-rec">● Enregistrer maintenant <span class="en" style="color:#fff">Record now</span></button>
+      <div id="rec-zone" hidden>
+        <div class="timer" id="timer">00:00</div>
+        <button type="button" class="big main" id="b-stop">■ Arrêter <span class="en" style="color:#fff">Stop</span></button>
+      </div>
+      <button type="button" class="big" id="b-file">Choisir un fichier audio <span class="en">Choose an audio file</span></button>
+      <input type="file" id="p-audio" accept="audio/*" hidden>
+      <div class="chosen" id="chosen" hidden></div>
+      <audio id="preview" controls hidden style="width:100%;margin-top:10px"></audio>
+    </div>
+
+    <div class="step">
+      <h2>2. Le titre <span class="en">The title</span></h2>
+      <input type="text" id="p-title" maxlength="120" placeholder="Ex. : Recevoir la vie d'en haut">
+    </div>
+
+    <div class="step">
+      <h2>3. La langue <span class="en">The language</span></h2>
+      <div class="choice">
+        <button type="button" class="big" data-lang="fr" aria-pressed="true">Français</button>
+        <button type="button" class="big" data-lang="en" aria-pressed="false">English</button>
+      </div>
+      <details style="margin-top:14px">
+        <summary>Ajouter une image ou une phrase (facultatif) · Add an image or a sentence (optional)</summary>
+        <p style="margin-top:10px"><label for="p-desc">Une phrase sur l'épisode · One sentence about the episode</label><input type="text" id="p-desc" maxlength="300"></p>
+        <p><label for="p-img">Image de couverture · Cover image</label><br><input type="file" id="p-img" accept="image/*"></p>
+      </details>
+    </div>
+
+    <button type="button" class="big main" id="b-go" style="font-size:1.3rem;padding:22px">Publier <span class="en" style="color:#fff">Publish</span></button>
+    <progress id="p-bar" max="100" value="0" hidden style="width:100%;height:14px"></progress>
+    <div id="status" class="status" role="status" hidden></div>
+    <p class="small" style="margin-top:18px">L'épisode apparaît aussitôt sur le site et dans l'application, et les abonnés reçoivent une notification. Il reste disponible deux semaines. <span class="en">The episode appears at once on the website and in the app, and subscribers get a notification. It stays online for two weeks.</span></p>
+  </div>
+</main>
+<script>
+(function () {
+  var C = window.GTM || {};
+  var $ = function (id) { return document.getElementById(id); };
+  var audioBlob = null, audioName = "", lang = "fr", rec = null, chunks = [], tick = null, started = 0;
+  var MAX = 30 * 1024 * 1024;
+
+  $("p-pass").value = localStorage.getItem("gtm-pub") || "";
+  if ($("p-pass").value) $("s-pass").hidden = true;
+
+  function status(kind, fr, en) {
+    var s = $("status"); s.hidden = false; s.className = "status " + kind;
+    s.innerHTML = fr + '<span class="en">' + en + "</span>";
+  }
+  function setAudio(blob, name) {
+    audioBlob = blob; audioName = name;
+    var mb = (blob.size / 1048576).toFixed(1);
+    $("chosen").hidden = false; $("chosen").textContent = "✓ " + name + " (" + mb + " Mo)";
+    $("preview").hidden = false; $("preview").src = URL.createObjectURL(blob);
+    if (blob.size > MAX) status("err", "Ce fichier est trop lourd (30 Mo au maximum).", "This file is too large (30 MB maximum).");
+    else $("status").hidden = true;
+  }
+
+  $("b-file").onclick = function () { $("p-audio").click(); };
+  $("p-audio").onchange = function () { if (this.files[0]) setAudio(this.files[0], this.files[0].name); };
+
+  $("b-rec").onclick = function () {
+    if (!navigator.mediaDevices || !window.MediaRecorder) {
+      return status("err", "Ce téléphone ne permet pas d'enregistrer ici. Enregistrez avec l'application dictaphone, puis choisissez le fichier.", "This phone cannot record here. Record with your voice recorder app, then choose the file.");
+    }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      chunks = [];
+      var opts = {}; try { opts = { audioBitsPerSecond: 64000 }; } catch (e) {}
+      rec = new MediaRecorder(stream, opts);
+      rec.ondataavailable = function (e) { if (e.data.size) chunks.push(e.data); };
+      rec.onstop = function () {
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        clearInterval(tick);
+        var type = rec.mimeType || "audio/webm";
+        var ext = type.indexOf("mp4") > -1 ? "m4a" : type.indexOf("ogg") > -1 ? "ogg" : "webm";
+        setAudio(new Blob(chunks, { type: type }), "enregistrement." + ext);
+        $("rec-zone").hidden = true; $("b-rec").hidden = false; $("b-file").hidden = false;
+      };
+      rec.start(1000); started = Date.now();
+      $("rec-zone").hidden = false; $("b-rec").hidden = true; $("b-file").hidden = true;
+      tick = setInterval(function () {
+        var s = Math.floor((Date.now() - started) / 1000);
+        $("timer").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+      }, 500);
+    }).catch(function () {
+      status("err", "Le micro n'est pas autorisé. Autorisez-le, puis réessayez.", "The microphone is not allowed. Allow it, then try again.");
+    });
+  };
+  $("b-stop").onclick = function () { if (rec && rec.state !== "inactive") rec.stop(); };
+
+  var langs = document.querySelectorAll("[data-lang]");
+  for (var i = 0; i < langs.length; i++) langs[i].onclick = function () {
+    lang = this.getAttribute("data-lang");
+    for (var j = 0; j < langs.length; j++) langs[j].setAttribute("aria-pressed", langs[j] === this ? "true" : "false");
+  };
+
+  function b64(blob) {
+    return new Promise(function (res, rej) {
+      var r = new FileReader(); r.onload = function () { res(String(r.result).split(",")[1]); }; r.onerror = rej; r.readAsDataURL(blob);
+    });
+  }
+  function shrinkImage(file) {
+    return new Promise(function (res) {
+      if (!file) return res(null);
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function () {
+        var s = Math.min(1, 600 / Math.max(img.width, img.height));
+        var c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        res({ name: "couverture.jpg", mime: "image/jpeg", data: c.toDataURL("image/jpeg", 0.8).split(",")[1] });
+      };
+      img.onerror = function () { res(null); }; img.src = url;
+    });
+  }
+
+  $("b-go").onclick = function () {
+    var pass = $("p-pass").value, title = $("p-title").value.trim();
+    if (!C.api) return status("err", "Le site n'est pas encore relié au Drive.", "The website is not connected yet.");
+    if (!pass) { $("s-pass").hidden = false; return status("err", "Tapez votre code d'auteur.", "Type your author code."); }
+    if (!audioBlob) return status("err", "Enregistrez ou choisissez d'abord l'audio.", "Record or choose the audio first.");
+    if (audioBlob.size > MAX) return status("err", "Ce fichier est trop lourd (30 Mo au maximum).", "This file is too large (30 MB maximum).");
+    if (!title) return status("err", "Donnez un titre à l'épisode.", "Give the episode a title.");
+    $("b-go").disabled = true;
+    status("wait", "Envoi en cours… Gardez cette page ouverte.", "Uploading… Keep this page open.");
+    Promise.all([b64(audioBlob), shrinkImage($("p-img").files[0])]).then(function (r) {
+      var x = new XMLHttpRequest();
+      x.open("POST", C.api);
+      x.setRequestHeader("Content-Type", "text/plain;charset=utf-8");
+      $("p-bar").hidden = false; $("p-bar").value = 0;
+      x.upload.onprogress = function (ev) { if (ev.lengthComputable) $("p-bar").value = Math.round(ev.loaded / ev.total * 100); };
+      x.onload = function () {
+        $("b-go").disabled = false; $("p-bar").hidden = true;
+        var d = {}; try { d = JSON.parse(x.responseText); } catch (e) {}
+        if (d.ok) {
+          localStorage.setItem("gtm-pub", pass); $("s-pass").hidden = true;
+          status("ok", "✓ Publié ! L'épisode est en ligne.", "✓ Published! The episode is online.");
+          audioBlob = null; $("chosen").hidden = true; $("preview").hidden = true; $("p-title").value = ""; $("p-desc").value = ""; $("p-img").value = "";
+        } else if (d.error === "password") {
+          localStorage.removeItem("gtm-pub"); $("s-pass").hidden = false;
+          status("err", "Ce code n'est pas reconnu. Vérifiez-le ou demandez-en un nouveau.", "This code is not recognised. Check it or ask for a new one.");
+        } else status("err", "La publication n'a pas marché. Réessayez dans un instant.", "Publishing did not work. Try again in a moment.");
+      };
+      x.onerror = function () {
+        $("b-go").disabled = false; $("p-bar").hidden = true;
+        status("err", "La connexion a été coupée. Réessayez.", "The connection dropped. Try again.");
+      };
+      x.send(JSON.stringify({ action: "publish", code: pass, lang: lang, title: title, desc: $("p-desc").value.trim(),
+        audio: { name: audioName, mime: audioBlob.type || "audio/mpeg", data: r[0] }, image: r[1] }));
+    });
+  };
+})();
+</script>
+</body>
+</html>

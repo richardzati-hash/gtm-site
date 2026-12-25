@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Espace maintenance · GTM</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/gtm-config.js"></script>
+<style>
+.en{display:block;font-size:.85rem;font-weight:400;color:var(--gris)}
+.row{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:14px;margin-bottom:10px}
+.row h3{font-size:1.05rem;margin:0 0 .2em}
+.row .meta{font-size:.88rem;color:var(--gris);margin:0 0 .5em}
+.row .btn{padding:8px 14px;font-size:.9rem}
+.btn-red{background:#b3261e;border-color:#b3261e}
+.pill{display:inline-block;font-size:.75rem;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--vert-clair);color:var(--vert)}
+.pill.off{background:#fbe5e3;color:#b3261e}
+.code{font-family:monospace;font-size:1.4rem;background:var(--or-clair);padding:12px;border-radius:12px;text-align:center;letter-spacing:.06em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+#msg{font-weight:700}
+.form label{display:block;font-weight:600;margin:.5em 0 .25em}
+.form input,.form select,.form textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--ligne);border-radius:10px;background:#fff}
+.form textarea{min-height:160px}
+.two{display:grid;gap:12px}
+@media(min-width:700px){.two{grid-template-columns:1fr 1fr}}
+.check{display:flex!important;gap:8px;align-items:center;font-weight:400!important}
+.check input{width:auto}
+.hint{font-size:.88rem;color:var(--gris)}
+table.list{width:100%;border-collapse:collapse;font-size:.9rem;background:#fff}
+table.list th,table.list td{border-bottom:1px solid var(--ligne);padding:7px 6px;text-align:left;vertical-align:top}
+.sum{font-size:1.1rem;margin:.4em 0 1em}
+.tab[hidden]{display:none}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="fr/index.html"><img src="assets/logo.png" alt="Global Transformation Movement" width="600" height="205"></a></div></header>
+<main class="section" style="padding-top:28px">
+  <div class="wrap narrow">
+    <h1>Espace maintenance <span class="en">Maintenance area</span></h1>
+
+    <div id="login" class="form">
+      <label for="code">Votre code d'équipe · Your team code</label>
+      <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="GTM-XXXX-XXXX">
+      <p><button class="btn" id="b-login" type="button">Entrer · Enter</button></p>
+    </div>
+
+    <p id="msg" role="status"></p>
+
+    <div id="app" hidden>
+      <p>Bonjour <b id="who"></b> (<span id="role"></span>). <a href="publier.html" id="l-pub">Publier un podcast</a> · <a href="#" id="logout">Se déconnecter</a></p>
+      <div class="tabs" role="tablist">
+        <button class="tab" type="button" data-tab="t-ep" data-droit="episodes" aria-selected="false">Épisodes</button>
+        <button class="tab" type="button" data-tab="t-rub" data-droit="rubriques" aria-selected="false">Rubriques</button>
+        <button class="tab" type="button" data-tab="t-pay" data-droit="paiements" aria-selected="false">Paiements</button>
+        <button class="tab" type="button" data-tab="t-tar" data-droit="tarifs" aria-selected="false">Tarifs</button>
+        <button class="tab" type="button" data-tab="t-mem" data-droit="membres" aria-selected="false">Membres et groupes</button>
+        <button class="tab" type="button" data-tab="t-team" data-droit="equipe" aria-selected="false">Équipe</button>
+        <button class="tab" type="button" data-tab="t-set" data-droit="equipe" aria-selected="false">Réglages</button>
+      </div>
+
+      <section id="t-ep" hidden><div id="eps"></div></section>
+
+      <section id="t-rub" hidden>
+        <div class="form" style="margin-bottom:16px">
+          <h2 style="font-size:1.2rem" id="r-h">Nouvelle rubrique</h2>
+          <p class="hint">Une rubrique est une page du site. Elle apparaît dans le menu si vous cochez la case. Pour le texte : laissez une ligne vide entre deux paragraphes, commencez une ligne par « ## » pour un sous-titre et par « - » pour une liste.</p>
+          <input type="hidden" id="r-id">
+          <div class="two">
+            <div><label for="r-tfr">Titre en français</label><input id="r-tfr" maxlength="80"></div>
+            <div><label for="r-ten">Titre en anglais</label><input id="r-ten" maxlength="80"></div>
+            <div><label for="r-rfr">Résumé en français</label><input id="r-rfr" maxlength="300"></div>
+            <div><label for="r-ren">Résumé en anglais</label><input id="r-ren" maxlength="300"></div>
+          </div>
+          <label for="r-xfr">Texte en français</label><textarea id="r-xfr"></textarea>
+          <label for="r-xen">Texte en anglais</label><textarea id="r-xen"></textarea>
+          <details><summary>Image, bouton et position (facultatif)</summary>
+            <label for="r-img">Image</label><input id="r-img" type="file" accept="image/*">
+            <div class="two">
+              <div><label for="r-bfr">Texte du bouton (FR)</label><input id="r-bfr" maxlength="40" placeholder="Rejoindre"></div>
+              <div><label for="r-ben">Texte du bouton (EN)</label><input id="r-ben" maxlength="40" placeholder="Join us"></div>
+            </div>
+            <label for="r-lien">Le bouton mène à</label><input id="r-lien" placeholder="page:rejoindre, page:payer ou https://…">
+            <label for="r-ord">Position dans le menu (1 = en premier)</label><input id="r-ord" type="number" min="1" max="99" value="50">
+          </details>
+          <label class="check"><input type="checkbox" id="r-menu" checked> Afficher dans le menu</label>
+          <p><button class="btn" type="button" id="b-rub">Enregistrer la rubrique</button> <button class="btn btn-ghost-dark" type="button" id="b-rub-new">Vider le formulaire</button></p>
+        </div>
+        <div id="rubs"></div>
+      </section>
+
+      <section id="t-pay" hidden>
+        <p class="sum" id="pay-sum"></p>
+        <div style="overflow-x:auto"><table class="list"><thead><tr><th>Date</th><th>Nom</th><th>Article</th><th>Montant</th><th>Référence</th><th>État</th></tr></thead><tbody id="pays"></tbody></table></div>
+        <p class="hint">Un paiement « à vérifier » a été fait par le code MoMo Pay : comparez la référence avec le SMS ou le relevé du compte marchand, puis confirmez ou rejetez. Les 300 derniers paiements. La liste complète est dans l'onglet Paiements de la feuille Google.</p>
+      </section>
+
+      <section id="t-tar" hidden>
+        <p id="pret" class="hint"></p>
+        <div class="form" style="margin-bottom:16px">
+          <h2 style="font-size:1.2rem">Paiement par code marchand</h2>
+          <p class="hint">La personne compose ce code sur son téléphone et valide avec son code secret. Écrivez la formule exacte avec {code} et {montant}, par exemple *126*4*{code}*{montant}#</p>
+          <div class="two">
+            <div><label for="pc-op">Opérateur</label><select id="pc-op"><option value="mtn">MTN MoMo Pay</option><option value="orange">Orange Money</option></select></div>
+            <div><label for="pc-code">Code marchand</label><input id="pc-code" inputmode="numeric" maxlength="20"></div>
+            <div><label for="pc-form">Formule</label><input id="pc-form" maxlength="60" placeholder="*126*4*{code}*{montant}#"></div>
+            <div><label for="pc-nom">Nom affiché au moment de payer</label><input id="pc-nom" maxlength="60"></div>
+          </div>
+          <p><button class="btn" type="button" id="b-pc">Enregistrer</button></p>
+        </div>
+        <div id="tars"></div>
+        <div class="form" style="margin-top:16px">
+          <h2 style="font-size:1.2rem">Ajouter un type de paiement</h2>
+          <div class="two">
+            <div><label for="t-nfr">Nom en français</label><input id="t-nfr" maxlength="60" placeholder="Retraite annuelle"></div>
+            <div><label for="t-nen">Nom en anglais</label><input id="t-nen" maxlength="60" placeholder="Annual retreat"></div>
+            <div><label for="t-mt">Montant (FCFA)</label><input id="t-mt" type="number" min="0" step="100"></div>
+            <div><label for="t-dfr">Précision (FR)</label><input id="t-dfr" maxlength="60" placeholder="une seule fois"></div>
+          </div>
+          <label class="check"><input type="checkbox" id="t-mens"> Montant par mois (la personne choisit le nombre de mois)</label>
+          <label class="check"><input type="checkbox" id="t-libre"> Montant libre (comme un don)</label>
+          <p><button class="btn" type="button" id="b-tar">Ajouter</button></p>
+        </div>
+      </section>
+
+      <section id="t-mem" hidden>
+        <div id="mems"></div>
+        <div class="form" style="margin-top:16px">
+          <h2 style="font-size:1.2rem">Groupes</h2>
+          <div id="grps"></div>
+          <div class="two">
+            <div><label for="g-nom">Nom du groupe</label><input id="g-nom" maxlength="80" placeholder="Groupe de disciples Bastos"></div>
+            <div><label for="g-type">Type</label><select id="g-type"><option>Groupe de disciples</option><option>Cohorte</option><option>Table de sagesse</option><option>Groupe en ligne</option><option>Autre</option></select></div>
+            <div><label for="g-ville">Ville</label><input id="g-ville" maxlength="60"></div>
+            <div><label for="g-anim">Animateur</label><input id="g-anim" maxlength="60"></div>
+          </div>
+          <p><button class="btn" type="button" id="b-grp">Créer le groupe</button></p>
+        </div>
+      </section>
+
+      <section id="t-team" hidden>
+        <div class="form" style="margin-bottom:16px">
+          <h2 style="font-size:1.2rem">Ajouter une personne <span class="en">Add someone</span></h2>
+          <div><label for="n-nom">Nom</label><input id="n-nom" maxlength="60"></div>
+          <div><label for="n-role">Rôle</label><select id="n-role"></select></div>
+          <p><button class="btn" type="button" id="b-add">Créer son code</button></p>
+          <div id="newcode" hidden></div>
+        </div>
+        <div id="team"></div>
+      </section>
+
+      <section id="t-set" hidden>
+        <div class="form">
+          <p><b id="subs">0</b> téléphones abonnés aux notifications.</p>
+          <div><label for="ret">Durée de conservation des épisodes (en jours)</label><input id="ret" type="number" min="1" max="365"></div>
+          <p><button class="btn" type="button" id="b-ret">Enregistrer</button></p>
+          <p class="hint">Chaque nuit, les épisodes plus anciens que cette durée sont retirés du site et mis à la corbeille du Drive.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<script>
+(function () {
+  var C = window.GTM || {}, $ = function (i) { return document.getElementById(i); };
+  var code = sessionStorage.getItem("gtm-ctrl") || "", D = {}, ongletActif = sessionStorage.getItem("gtm-onglet") || "";
+  var ETATS = { paye: "payé", en_attente: "en attente", echec: "échoué", expire: "expiré", a_verifier: "à vérifier", rejete: "rejeté" };
+  var STATUTS_MEMBRE = ["demande", "contacté", "membre", "inactif"];
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function say(t, ok) { $("msg").textContent = t; $("msg").style.color = ok ? "#1f7a43" : "#b3261e"; }
+  function fcfa(n) { return (Number(n) || 0).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ") + " FCFA"; }
+  function jour(d) { return d ? new Date(d).toLocaleDateString("fr-FR") : ""; }
+  function call(op, extra) {
+    var body = { action: "admin", code: code, op: op };
+    for (var k in extra || {}) body[k] = extra[k];
+    return fetch(C.api, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); });
+  }
+  function peut(d) { return D.droits && (D.droits.indexOf("*") >= 0 || D.droits.indexOf(d) >= 0); }
+  function load() {
+    if (!C.api) return say("Le site n'est pas encore relié au Drive.");
+    say("Chargement…", true);
+    call("overview").then(function (d) {
+      if (!d.ok) { sessionStorage.removeItem("gtm-ctrl"); $("app").hidden = true; $("login").hidden = false; return say("Ce code n'est pas reconnu."); }
+      D = d;
+      sessionStorage.setItem("gtm-ctrl", code);
+      $("login").hidden = true; $("app").hidden = false; say("");
+      $("who").textContent = d.nom; $("role").textContent = (d.roles && d.roles[d.role]) || d.role;
+      $("l-pub").hidden = !peut("publier");
+      var tabs = document.querySelectorAll(".tab"), premier = null;
+      for (var i = 0; i < tabs.length; i++) { var ok = peut(tabs[i].getAttribute("data-droit")); tabs[i].hidden = !ok; if (ok && !premier) premier = tabs[i]; }
+      var voulu = ongletActif && document.querySelector('.tab[data-tab="' + ongletActif + '"]:not([hidden])');
+      ouvrir(voulu || premier);
+      if (!premier) say("Votre rôle sert à publier des podcasts. Utilisez le lien « Publier un podcast ».", true);
+      if (d.episodes) dessinerEpisodes(d.episodes);
+      if (d.equipe) dessinerEquipe(d);
+      if (d.rubriques) dessinerRubriques(d.rubriques);
+      if (d.tarifs) dessinerTarifs(d.tarifs, d.paiementPret);
+      if (d.payManuel) { D.payManuel = d.payManuel; remplirPc(); }
+      if (d.paiements) dessinerPaiements(d.paiements);
+      if (d.membres) dessinerMembres(d.membres, d.groupes || []);
+    }).catch(function () { say("La connexion a échoué. Réessayez."); });
+  }
+  function ouvrir(t) {
+    if (!t) return;
+    var tabs = document.querySelectorAll(".tab");
+    for (var j = 0; j < tabs.length; j++) { tabs[j].setAttribute("aria-selected", tabs[j] === t ? "true" : "false"); $(tabs[j].getAttribute("data-tab")).hidden = tabs[j] !== t; }
+    ongletActif = t.getAttribute("data-tab"); sessionStorage.setItem("gtm-onglet", ongletActif);
+  }
+  function dessinerEpisodes(list) {
+    $("eps").innerHTML = list.length ? list.map(function (e) {
+      var hidden = e.statut === "masque";
+      return '<div class="row"><h3>' + esc(e.title) + ' <span class="pill' + (hidden ? " off" : "") + '">' + (hidden ? "masqué" : "en ligne") + "</span></h3>" +
+        '<p class="meta">' + (e.lang === "en" ? "EN" : "FR") + " · " + esc(jour(e.date)) + " · " + esc(e.auteur) + "</p>" +
+        '<div class="pz"><button class="btn btn-ghost-dark" data-listen="' + esc(e.id) + '">▶ Écouter</button></div>' +
+        '<p style="margin:.6em 0 0"><button class="btn btn-ghost-dark" data-op="' + (hidden ? "show" : "hide") + '" data-id="' + esc(e.id) + '">' + (hidden ? "Remettre en ligne" : "Masquer") + "</button> " +
+        '<button class="btn btn-red" data-op="delete" data-id="' + esc(e.id) + '">Supprimer</button></p></div>';
+    }).join("") : '<p class="soon">Aucun épisode pour l\'instant.</p>';
+  }
+  function dessinerEquipe(d) {
+    $("subs").textContent = d.abonnes; $("ret").value = d.retention;
+    $("n-role").innerHTML = Object.keys(d.roles).map(function (k) { return '<option value="' + esc(k) + '">' + esc(d.roles[k]) + "</option>"; }).join("");
+    $("team").innerHTML = d.equipe.map(function (m) {
+      var choix = Object.keys(d.roles).map(function (k) { return '<option value="' + esc(k) + '"' + (k === m.role ? " selected" : "") + ">" + esc(d.roles[k]) + "</option>"; }).join("");
+      return '<div class="row"><h3>' + esc(m.nom) + ' <span class="pill' + (m.actif ? "" : " off") + '">' + (m.actif ? esc(d.roles[m.role] || m.role) : "désactivé") + "</span></h3>" +
+        '<p style="margin:0"><select data-role-of="' + esc(m.id) + '" style="width:auto;padding:8px">' + choix + "</select> " +
+        '<button class="btn btn-ghost-dark" data-op="setActive" data-actif="' + (m.actif ? "0" : "1") + '" data-id="' + esc(m.id) + '">' + (m.actif ? "Retirer l'accès" : "Rendre l'accès") + "</button> " +
+        '<button class="btn btn-ghost-dark" data-op="newCode" data-id="' + esc(m.id) + '">Nouveau code</button></p></div>';
+    }).join("");
+  }
+  function dessinerRubriques(list) {
+    var page = (C.pages && C.pages.rubrique) ? C.pages.rubrique.fr : "rubrique.html";
+    $("rubs").innerHTML = list.length ? list.map(function (r) {
+      return '<div class="row"><h3>' + esc(r.titre_fr) + ' <span class="pill' + (r.actif === true ? "" : " off") + '">' + (r.actif === true ? (r.menu === true ? "dans le menu" : "en ligne, hors menu") : "retirée") + "</span></h3>" +
+        '<p class="meta">' + esc(r.titre_en || "") + (r.par ? " · " + esc(r.par) : "") + (r.maj ? " · " + esc(jour(r.maj)) : "") + "</p>" +
+        '<p style="margin:0"><button class="btn btn-ghost-dark" data-edit-rub="' + esc(r.id) + '">Modifier</button> ' +
+        (r.actif === true ? '<a class="btn btn-ghost-dark" target="_blank" href="fr/' + esc(page) + "?id=" + encodeURIComponent(r.id) + '">Voir</a> <button class="btn btn-red" data-op="deleteRubrique" data-id="' + esc(r.id) + '">Retirer</button>' : "") + "</p></div>";
+    }).join("") : '<p class="soon">Aucune rubrique ajoutée pour l\'instant. Les pages principales du site restent en place.</p>';
+  }
+  function remplirRubrique(r) {
+    r = r || {};
+    $("r-h").textContent = r.id ? "Modifier « " + r.titre_fr + " »" : "Nouvelle rubrique";
+    $("r-id").value = r.id || ""; $("r-tfr").value = r.titre_fr || ""; $("r-ten").value = r.titre_en || "";
+    $("r-rfr").value = r.resume_fr || ""; $("r-ren").value = r.resume_en || ""; $("r-xfr").value = r.texte_fr || ""; $("r-xen").value = r.texte_en || "";
+    $("r-bfr").value = r.bouton_fr || ""; $("r-ben").value = r.bouton_en || ""; $("r-lien").value = r.lien || ""; $("r-ord").value = r.ordre || 50;
+    $("r-menu").checked = r.id ? r.menu === true : true; $("r-img").value = "";
+  }
+  function dessinerTarifs(list, pret) {
+    $("pret").textContent = "Paiement en ligne : MTN Mobile Money " + (pret && pret.mtn ? "activé" : "pas encore activé") + " · Orange Money " + (pret && pret.orange ? "activé" : "pas encore activé") + ".";
+    $("tars").innerHTML = list.map(function (t) {
+      return '<div class="row"><h3>' + esc(t.nom_fr) + ' <span class="pill' + (t.actif === true ? "" : " off") + '">' + (t.actif === true ? "proposé" : "caché") + "</span></h3>" +
+        '<p class="meta">' + (t.libre === true ? "montant libre" : fcfa(t.montant) + (t.mensuel === true ? " par mois" : " une fois")) + "</p>" +
+        '<p style="margin:0"><input type="number" min="0" step="100" value="' + esc(t.montant) + '" data-mt-of="' + esc(t.id) + '" style="width:9em;padding:8px"' + (t.libre === true ? " hidden" : "") + "> " +
+        (t.libre === true ? "" : '<button class="btn btn-ghost-dark" data-tar-save="' + esc(t.id) + '">Changer le montant</button> ') +
+        '<button class="btn btn-ghost-dark" data-tar-toggle="' + esc(t.id) + '">' + (t.actif === true ? "Cacher" : "Proposer") + "</button></p></div>";
+    }).join("");
+  }
+  function dessinerPaiements(list) {
+    var total = 0, n = 0;
+    list.forEach(function (p) { if (p.statut === "paye") { total += Number(p.montant) || 0; n++; } });
+    var av = list.filter(function (p) { return p.statut === "a_verifier"; }).length;
+    $("pay-sum").innerHTML = "<b>" + esc(fcfa(total)) + "</b> reçus en " + n + " paiement" + (n > 1 ? "s" : "") + " confirmé" + (n > 1 ? "s" : "") + "." + (av ? " <b>" + av + "</b> à vérifier." : "");
+    $("pays").innerHTML = list.length ? list.map(function (p) {
+      return "<tr><td>" + esc(jour(p.date)) + "</td><td>" + esc(p.nom) + "<br><small>" + esc(p.telephone) + "</small></td><td>" + esc(p.article) + "</td><td>" + esc(fcfa(p.montant)) + "</td><td>" + (/orange/.test(p.operateur) ? "Orange" : "MTN") + "<br><small>" + esc(p.refOperateur) + "</small>" +
+        (p.preuve ? '<br><button class="btn btn-ghost-dark" style="padding:4px 10px" data-preuve="' + esc(p.reference) + '">Capture</button>' : "") + "</td><td>" + esc(ETATS[p.statut] || p.statut) +
+        (p.statut === "a_verifier" ? '<br><button class="btn" style="padding:4px 10px" data-pay="paye" data-ref="' + esc(p.reference) + '">Confirmer</button><button class="btn btn-red" style="padding:4px 10px" data-pay="rejete" data-ref="' + esc(p.reference) + '">Rejeter</button>' : (p.verifiePar ? "<br><small>par " + esc(p.verifiePar) + "</small>" : "")) + "</td></tr>";
+    }).join("") : '<tr><td colspan="6">Aucun paiement pour l\'instant.</td></tr>';
+  }
+  function dessinerMembres(list, groupes) {
+    var optG = '<option value="">Aucun groupe</option>' + groupes.filter(function (g) { return g.actif; }).map(function (g) { return '<option value="' + esc(g.id) + '">' + esc(g.nom) + "</option>"; }).join("");
+    $("mems").innerHTML = "<h2 style=\"font-size:1.2rem\">Demandes et membres</h2>" + (list.length ? list.map(function (m) {
+      var optS = STATUTS_MEMBRE.map(function (s) { return '<option' + (s === m.statut ? " selected" : "") + ">" + s + "</option>"; }).join("");
+      return '<div class="row"><h3>' + esc(m.nom) + ' <span class="pill">' + esc(m.statut) + "</span></h3>" +
+        '<p class="meta">' + esc(jour(m.date)) + " · " + esc(m.telephone || m.email || "") + (m.ville ? " · " + esc(m.ville) : "") + "</p>" +
+        (m.note ? "<p style=\"margin:0 0 .5em\">" + esc(m.note) + "</p>" : "") +
+        '<p style="margin:0"><select data-statut-of="' + esc(m.id) + '" style="width:auto;padding:8px">' + optS + "</select> " +
+        '<select data-groupe-of="' + esc(m.id) + '" style="width:auto;padding:8px">' + optG.replace('value="' + esc(m.groupe) + '"', 'value="' + esc(m.groupe) + '" selected') + "</select></p></div>";
+    }).join("") : '<p class="soon">Aucune demande pour l\'instant. Elles arrivent ici quand quelqu\'un remplit le formulaire Rejoindre.</p>');
+    $("grps").innerHTML = groupes.length ? groupes.map(function (g) {
+      var n = list.filter(function (m) { return m.groupe === g.id; }).length;
+      return '<div class="row"><h3>' + esc(g.nom) + "</h3><p class=\"meta\">" + esc([g.type, g.ville, g.animateur].filter(Boolean).join(" · ")) + " · " + n + " membre" + (n > 1 ? "s" : "") + "</p></div>";
+    }).join("") : '<p class="hint">Aucun groupe pour l\'instant.</p>';
+  }
+  function showCode(c, nom) {
+    $("newcode").hidden = false;
+    $("newcode").innerHTML = "<p>Code de <b>" + esc(nom) + "</b>, à lui transmettre. Il ne sera plus affiché.</p><div class=\"code\">" + esc(c) + "</div>";
+    $("t-team").scrollIntoView();
+  }
+  function image(file) {
+    return new Promise(function (ok) {
+      if (!file) return ok(null);
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function () {
+        var w = Math.min(1200, img.width), h = Math.round(img.height * w / img.width), c = document.createElement("canvas");
+        c.width = w; c.height = h; c.getContext("2d").drawImage(img, 0, 0, w, h);
+        ok({ data: c.toDataURL("image/jpeg", 0.82).split(",")[1] });
+      };
+      img.onerror = function () { ok(null); };
+      img.src = url;
+    });
+  }
+  $("b-login").onclick = function () { code = $("code").value.trim().toUpperCase(); load(); };
+  $("logout").onclick = function (e) { e.preventDefault(); sessionStorage.removeItem("gtm-ctrl"); location.reload(); };
+  document.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.matches("[data-role-of]")) call("setRole", { id: t.getAttribute("data-role-of"), role: t.value }).then(function (d) { say(d.ok ? "Rôle changé." : d.error === "dernier" ? "Il faut garder au moins un contrôleur actif." : "Le changement n'a pas marché.", d.ok); load(); });
+    if (t.matches("[data-statut-of]")) call("saveMembre", { id: t.getAttribute("data-statut-of"), statut: t.value }).then(function (d) { say(d.ok ? "Enregistré." : "Erreur.", d.ok); });
+    if (t.matches("[data-groupe-of]")) call("saveMembre", { id: t.getAttribute("data-groupe-of"), groupe: t.value }).then(function (d) { say(d.ok ? "Enregistré." : "Erreur.", d.ok); load(); });
+  });
+  document.addEventListener("click", function (e) {
+    var lb = e.target.closest("[data-listen]");
+    if (lb) {
+      lb.disabled = true; lb.textContent = "Chargement…";
+      fetch(C.api + "?action=media&kind=audio&id=" + encodeURIComponent(lb.getAttribute("data-listen"))).then(function (r) { return r.json(); }).then(function (d) {
+        if (!d.ok) throw new Error();
+        var bin = atob(d.data), arr = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        lb.parentNode.innerHTML = '<audio controls autoplay style="width:100%" src="' + URL.createObjectURL(new Blob([arr], { type: d.mime })) + '"></audio>';
+      }).catch(function () { lb.disabled = false; lb.textContent = "▶ Réessayer"; });
+      return;
+    }
+    var tab = e.target.closest(".tab"); if (tab) return ouvrir(tab);
+    var cp = e.target.closest("[data-pay]");
+    if (cp) {
+      var rej = cp.getAttribute("data-pay") === "rejete";
+      if (rej && !confirm("Rejeter ce paiement ? À faire seulement si la référence ne correspond à aucun paiement reçu.")) return;
+      cp.disabled = true;
+      call("confirmPay", { reference: cp.getAttribute("data-ref"), statut: cp.getAttribute("data-pay") }).then(function (d) { say(d.ok ? (rej ? "Paiement rejeté." : "Paiement confirmé.") : "Le changement n'a pas marché.", d.ok); load(); });
+      return;
+    }
+    var pv = e.target.closest("[data-preuve]");
+    if (pv) {
+      pv.disabled = true;
+      call("preuve", { reference: pv.getAttribute("data-preuve") }).then(function (d) {
+        if (!d.ok) { pv.disabled = false; return say("La capture n'a pas pu être chargée."); }
+        pv.outerHTML = '<img alt="Capture du paiement" style="max-width:240px;display:block;margin-top:6px;border-radius:8px" src="data:' + esc(d.mime) + ";base64," + d.data + '">';
+      });
+      return;
+    }
+    var er = e.target.closest("[data-edit-rub]");
+    if (er) { remplirRubrique((D.rubriques || []).filter(function (r) { return r.id === er.getAttribute("data-edit-rub"); })[0]); $("t-rub").scrollIntoView(); return; }
+    var ts = e.target.closest("[data-tar-save]"), tt = e.target.closest("[data-tar-toggle]");
+    if (ts || tt) {
+      var id = (ts || tt).getAttribute(ts ? "data-tar-save" : "data-tar-toggle");
+      var t = (D.tarifs || []).filter(function (x) { return x.id === id; })[0]; if (!t) return;
+      var o = {}; for (var k in t) o[k] = t[k];
+      o.actif = t.actif === true; o.mensuel = t.mensuel === true; o.libre = t.libre === true;
+      if (ts) o.montant = document.querySelector('[data-mt-of="' + id + '"]').value; else o.actif = !o.actif;
+      (ts || tt).disabled = true;
+      call("saveTarif", o).then(function (d) { say(d.ok ? "Tarif enregistré. Il apparaît sur la page de paiement d'ici quelques minutes." : "L'enregistrement n'a pas marché.", d.ok); load(); });
+      return;
+    }
+    var b = e.target.closest("[data-op]"); if (!b) return;
+    var op = b.getAttribute("data-op"), bid = b.getAttribute("data-id");
+    if (op === "delete" && !confirm("Supprimer définitivement cet épisode du site ?")) return;
+    if (op === "deleteRubrique" && !confirm("Retirer cette rubrique du site ? Elle reste dans la feuille Google et peut être remise.")) return;
+    if (op === "setActive" && b.getAttribute("data-actif") === "0" && !confirm("Retirer l'accès à cette personne ?")) return;
+    var extra = { id: bid };
+    if (op === "setActive") extra.actif = b.getAttribute("data-actif") === "1";
+    b.disabled = true;
+    call(op, extra).then(function (d) {
+      if (d.code) showCode(d.code, b.closest(".row").querySelector("h3").firstChild.textContent.trim());
+      if (d.error === "dernier") say("Il faut garder au moins un contrôleur actif.");
+      load();
+    });
+  });
+  $("b-rub").onclick = function () {
+    if (!$("r-tfr").value.trim()) return say("Donnez au moins un titre en français.");
+    var btn = this; btn.disabled = true; say("Enregistrement…", true);
+    image($("r-img").files[0]).then(function (img) {
+      return call("saveRubrique", { id: $("r-id").value, titre_fr: $("r-tfr").value, titre_en: $("r-ten").value, resume_fr: $("r-rfr").value, resume_en: $("r-ren").value,
+        texte_fr: $("r-xfr").value, texte_en: $("r-xen").value, bouton_fr: $("r-bfr").value, bouton_en: $("r-ben").value, lien: $("r-lien").value,
+        ordre: $("r-ord").value, menu: $("r-menu").checked, actif: true, image: img });
+    }).then(function (d) {
+      btn.disabled = false;
+      if (!d.ok) return say("L'enregistrement n'a pas marché.");
+      say("Rubrique enregistrée. Elle apparaît sur le site d'ici quelques minutes.", true); remplirRubrique(null); load();
+    }).catch(function () { btn.disabled = false; say("La connexion a échoué. Réessayez."); });
+  };
+  function remplirPc() {
+    var c = (D.payManuel || {})[$("pc-op").value] || {};
+    $("pc-code").value = c.code || ""; $("pc-form").value = c.ussd || ""; $("pc-nom").value = c.nom || "";
+  }
+  $("pc-op").onchange = remplirPc;
+  $("b-pc").onclick = function () {
+    call("payConfig", { operateur: $("pc-op").value, codeMarchand: $("pc-code").value, formule: $("pc-form").value.replace(/\s/g, ""), nom: $("pc-nom").value }).then(function (d) {
+      say(d.ok ? "Réglage enregistré. La page de paiement l'utilise d'ici quelques minutes." : d.error === "formule" ? "La formule doit contenir {code} et {montant}." : "L'enregistrement n'a pas marché.", d.ok);
+      if (d.ok) load();
+    });
+  };
+  $("b-rub-new").onclick = function () { remplirRubrique(null); };
+  $("b-tar").onclick = function () {
+    if (!$("t-nfr").value.trim()) return say("Donnez un nom au type de paiement.");
+    call("saveTarif", { nom_fr: $("t-nfr").value, nom_en: $("t-nen").value, detail_fr: $("t-dfr").value, montant: $("t-mt").value,
+      mensuel: $("t-mens").checked, libre: $("t-libre").checked, actif: true, ordre: 50 }).then(function (d) {
+      say(d.ok ? "Type de paiement ajouté." : "L'ajout n'a pas marché.", d.ok);
+      if (d.ok) { $("t-nfr").value = $("t-nen").value = $("t-dfr").value = $("t-mt").value = ""; load(); }
+    });
+  };
+  $("b-grp").onclick = function () {
+    if (!$("g-nom").value.trim()) return say("Donnez un nom au groupe.");
+    call("saveGroupe", { nom: $("g-nom").value, type: $("g-type").value, ville: $("g-ville").value, animateur: $("g-anim").value }).then(function (d) {
+      say(d.ok ? "Groupe créé." : "La création n'a pas marché.", d.ok); if (d.ok) { $("g-nom").value = $("g-ville").value = $("g-anim").value = ""; load(); }
+    });
+  };
+  $("b-add").onclick = function () {
+    var nom = $("n-nom").value.trim(); if (!nom) return say("Donnez un nom.");
+    call("addPerson", { nom: nom, role: $("n-role").value }).then(function (d) {
+      if (d.ok) { $("n-nom").value = ""; showCode(d.code, nom); load(); } else say("L'ajout n'a pas marché.");
+    });
+  };
+  $("b-ret").onclick = function () { call("retention", { days: $("ret").value }).then(function (d) { say(d.ok ? "Durée enregistrée : " + d.retention + " jours." : "Erreur.", d.ok); }); };
+  if (code) load();
+})();
+</script>
+</body>
+</html>

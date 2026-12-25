@@ -1,0 +1,45 @@
+{
+  "id": "./",
+  "name": "Global Transformation Movement",
+  "short_name": "GTM",
+  "description": "Aider les personnes, les Églises et les nations à entrer dans la grande histoire de Dieu.",
+  "start_url": "./fr/index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "categories": [
+    "education",
+    "lifestyle"
+  ],
+  "background_color": "#fbf8f1",
+  "theme_color": "#0b3d26",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "assets/icone.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icone-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Podcasts",
+      "url": "./fr/podcasts.html"
+    },
+    {
+      "name": "Publier un podcast",
+      "url": "./publier.html"
+    }
+  ]
+}

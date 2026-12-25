@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payer en ligne · Global Transformation Movement</title>
+<meta name="description" content="Payer son inscription ou ses cotisations au GTM par MTN Mobile Money ou Orange Money.">
+<meta property="og:title" content="Payer en ligne · Global Transformation Movement">
+<meta property="og:description" content="Payer son inscription ou ses cotisations au GTM par MTN Mobile Money ou Orange Money.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b3d26">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icone.png">
+<link rel="alternate" hreflang="en" href="../en/pay.html">
+<link rel="manifest" href="../manifest.json">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/gtm-config.js"></script>
+</head>
+<body class="page-payer">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><img src="../assets/logo.png" alt="Global Transformation Movement" width="600" height="205"></a>
+    <a class="lang" href="../en/pay.html" hreflang="en" lang="en" title="English">EN</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+  </div>
+  <nav id="nav" class="nav" aria-label="Menu">
+    <ul class="wrap"><li><a href="index.html">Accueil</a></li><li><a href="mouvement.html">Le mouvement</a></li><li><a href="cohorte.html">La Cohorte</a></li><li><a href="diakonia.html">Diakonia</a></li><li><a href="cameroun-2036.html">Cameroun 2036</a></li><li><a href="podcasts.html">Podcasts</a></li><li class="nav-cta"><a href="rejoindre.html">Rejoindre</a></li></ul>
+  </nav>
+</header>
+<main id="contenu">
+<section class="page-hero">
+  <div class="wrap">
+    <span class="kicker">Paiement</span>
+    <h1>Payer en ligne</h1>
+    <p class="lead">Réglez votre inscription ou vos cotisations par MTN Mobile Money ou Orange Money. Vous confirmez avec votre code secret, sur votre téléphone.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap narrow">
+    <form id="pay-form" class="pay" data-lang="fr" novalidate>
+      <div class="step-box">
+        <h2>1. Ce que vous payez</h2>
+        <div class="choices" id="items">
+          <label class="choice"><input type="radio" name="item" value="inscription" data-price="20000" data-monthly="0" checked><span><b>Inscription</b><small>20 000 FCFA, une seule fois</small></span></label>
+          <label class="choice"><input type="radio" name="item" value="cotisation" data-price="1000" data-monthly="1"><span><b>Cotisation mensuelle</b><small>1 000 FCFA par mois</small></span></label>
+          <label class="choice"><input type="radio" name="item" value="grenier" data-price="500" data-monthly="1"><span><b>Grenier de Joseph</b><small>500 FCFA par mois</small></span></label>
+          <label class="choice"><input type="radio" name="item" value="cotisation-grenier" data-price="1500" data-monthly="1"><span><b>Cotisation et grenier</b><small>1 500 FCFA par mois</small></span></label>
+          <label class="choice"><input type="radio" name="item" value="don" data-price="0" data-monthly="0"><span><b>Un don</b><small>le montant de votre choix</small></span></label>
+        </div>
+        <div id="months-box" hidden><label for="months">Nombre de mois</label>
+          <select id="months"><option value="1">1 mois</option><option value="3">3 mois</option><option value="6">6 mois</option><option value="12">12 mois</option></select></div>
+        <div id="gift-box" hidden><label for="gift">Montant du don (FCFA)</label><input id="gift" type="number" min="100" step="100" inputmode="numeric"></div>
+      </div>
+
+      <div class="step-box">
+        <h2>2. Votre opérateur</h2>
+        <div class="ops">
+          <button type="button" class="op op-mtn" data-op="mtn" aria-pressed="false">MTN Mobile Money</button>
+          <button type="button" class="op op-orange" data-op="orange" aria-pressed="false">Orange Money</button>
+        </div>
+      </div>
+
+      <div class="step-box">
+        <h2>3. Vos coordonnées</h2>
+        <div><label for="p-name">Nom complet</label><input id="p-name" autocomplete="name" required></div>
+        <div><label for="p-phone">Numéro Mobile Money</label><input id="p-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="6XX XX XX XX" required></div>
+      </div>
+
+      <p class="total">Total : <b id="total">20 000 FCFA</b></p>
+      <button type="submit" class="btn big-pay" id="pay-btn">Payer 20 000 FCFA</button>
+      <div id="pay-status" class="status" role="status" hidden></div>
+      <p class="small">Le paiement va sur le compte marchand du mouvement, jamais sur le numéro personnel de quelqu'un. Vous recevez la confirmation par SMS de votre opérateur.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-name">Global Transformation Movement</p>
+    <p class="footer-tagline">Aider les personnes, les Églises et les nations à entrer dans la grande histoire de Dieu.</p>
+    <p class="footer-contact">
+      <a class="btn btn-wa" href="https://wa.me/237677365102?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20Global%20Transformation%20Movement.">WhatsApp · +237 677 36 51 02</a>
+      <a class="btn btn-ghost" href="mailto:richardzati@gmail.com">E-mail · richardzati@gmail.com</a>
+    </p>
+    <ul class="footer-nav"><li><a href="index.html">Accueil</a></li><li><a href="mouvement.html">Le mouvement</a></li><li><a href="cohorte.html">La Cohorte</a></li><li><a href="diakonia.html">Diakonia</a></li><li><a href="cameroun-2036.html">Cameroun 2036</a></li><li><a href="podcasts.html">Podcasts</a></li><li class="nav-cta"><a href="rejoindre.html">Rejoindre</a></li></ul>
+    <p class="footer-staff"><a href="../publier.html">Espace auteur</a> · <a href="../gestion.html">Maintenance</a></p>
+    <p class="motto">Recevez sa vie. Vivez sous son règne. Participez à son dessein. Rejoignez sa mission.</p>
+    <p class="small">© 2026 Global Transformation Movement · Cameroun</p>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/payer.js" defer></script>
+</body>
+</html>
