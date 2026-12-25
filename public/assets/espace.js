@@ -113,7 +113,7 @@
     }).catch(function () { ecranConnexion(T.err); });
   }
 
-  if (C.demo || !C.api) { box.innerHTML = "<p>" + esc(T.off) + "</p>"; return; }
+  if (!C.api) { box.innerHTML = "<p>" + esc(T.off) + "</p>"; return; }
   Promise.all([fetch("/__/firebase/init.json").then(function (r) { return r.json(); }),
     charger(SDK + "firebase-app-compat.js").then(function () { return charger(SDK + "firebase-auth-compat.js"); })])
     .then(function (res) {
