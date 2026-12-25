@@ -1,5 +1,9 @@
 (function () {
   var C = window.GTM || {};
+  // Membre connecté dans Mon espace : son jeton rattache le paiement à sa fiche
+  function jetonMembre() {
+    try { var j = JSON.parse(sessionStorage.getItem("gtm-jeton") || "null"); return j && j.exp > Date.now() ? j.t : undefined; } catch (e) { return undefined; }
+  }
   var f = document.getElementById("pay-form");
   if (!f) return;
   var en = f.getAttribute("data-lang") === "en";
@@ -87,7 +91,7 @@
       capture($("m-cap").files[0]).then(function (img) {
         return fetch(C.api, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ action: "payDeclare", item: c.item, months: c.months, amount: c.amount, operator: op, phone: "237" + phone,
-            name: $("p-name").value.trim(), ref: ref, capture: img, lang: en ? "en" : "fr" }) });
+            name: $("p-name").value.trim(), ref: ref, capture: img, lang: en ? "en" : "fr", idToken: jetonMembre() }) });
       }).then(function (r) { return r.json(); }).then(function (d) {
         btn.disabled = false;
         if (d.ok) { btn.hidden = true; return status("ok", T.sent); }
@@ -130,7 +134,7 @@
     status("wait", T.wait);
     fetch(C.api, {
       method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ action: "pay", item: c.item, months: c.months, amount: c.amount, operator: op, phone: "237" + phone, name: $("p-name").value.trim(), lang: en ? "en" : "fr" })
+      body: JSON.stringify({ action: "pay", item: c.item, months: c.months, amount: c.amount, operator: op, phone: "237" + phone, name: $("p-name").value.trim(), lang: en ? "en" : "fr", idToken: jetonMembre() })
     }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d.ok) {
         $("pay-btn").disabled = false;

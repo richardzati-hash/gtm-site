@@ -1,3 +1,4 @@
+assets/espace.js
 assets/favicon.png
 assets/gtm-config.js
 assets/hero.jpg
@@ -16,12 +17,14 @@ en/diakonia.html
 en/index.html
 en/join.html
 en/movement.html
+en/my-space.html
 en/pay.html
 en/podcasts.html
 en/section.html
 fr/cameroun-2036.html
 fr/cohorte.html
 fr/diakonia.html
+fr/espace.html
 fr/index.html
 fr/mouvement.html
 fr/payer.html

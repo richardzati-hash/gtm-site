@@ -254,3 +254,8 @@ a.card .more{color:var(--vert-2);font-weight:700}
 /* Application Android */
 .steps{padding-left:1.3em;margin:1em 0}.steps li{margin:.4em 0}
 .footer-app{margin:.8em 0}.btn-app{background:var(--or);color:var(--vert)}
+
+/* Espace membre */
+.espace h2{font-size:1.2rem}.paiements{list-style:none;padding:0;margin:0 0 1em}.paiements li{padding:8px 0;border-bottom:1px solid var(--ligne)}
+.p-paye{color:#1f7a43;font-weight:600}.p-a_verifier{color:#6b4f00;font-weight:600}.p-refuse{color:#b3261e;font-weight:600}
+.btn-google{background:#fff;color:#1f1f1f;border:1px solid #747775}

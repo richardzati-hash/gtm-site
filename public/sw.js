@@ -1,5 +1,5 @@
 /* Service worker du site GTM : application installable, pages hors connexion et notifications des podcasts */
-var VERSION = "gtm-1798214715";
+var VERSION = "gtm-1798215490";
 var FIREBASE = {};
 var CORE = ["fr/", "fr/index.html", "en/", "en/index.html", "assets/style.css", "assets/site.js", "assets/logo.png", "assets/icone.png", "offline.html"];
 
@@ -22,7 +22,9 @@ self.addEventListener("activate", function (e) {
 });
 self.addEventListener("fetch", function (e) {
   var req = e.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
+  var url = new URL(req.url);
+  // Les adresses /__/ (connexion Google, réglages Firebase) ne passent jamais par le cache
+  if (req.method !== "GET" || url.origin !== location.origin || url.pathname.indexOf("/__/") === 0) return;
   e.respondWith(
     fetch(req).then(function (res) {
       var copy = res.clone();
