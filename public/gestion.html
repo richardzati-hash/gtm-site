@@ -167,7 +167,7 @@ table.list th,table.list td{border-bottom:1px solid var(--ligne);padding:7px 6px
   var C = window.GTM || {}, $ = function (i) { return document.getElementById(i); };
   var code = sessionStorage.getItem("gtm-ctrl") || "", D = {}, ongletActif = sessionStorage.getItem("gtm-onglet") || "";
   var ETATS = { paye: "payé", en_attente: "en attente", echec: "échoué", expire: "expiré", a_verifier: "à vérifier", rejete: "rejeté" };
-  var STATUTS_MEMBRE = ["demande", "contacté", "membre", "inactif"];
+  var STATUTS_MEMBRE = ["compte", "demande", "contacté", "membre", "inactif"];
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function say(t, ok) { $("msg").textContent = t; $("msg").style.color = ok ? "#1f7a43" : "#b3261e"; }
   function fcfa(n) { return (Number(n) || 0).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ") + " FCFA"; }
