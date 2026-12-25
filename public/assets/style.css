@@ -250,3 +250,7 @@ a.card .more{color:var(--vert-2);font-weight:700}
 .manual{margin-top:16px;border-color:var(--or)!important}
 .manual .big-pay{background:#ffcc00;border-color:#ffcc00;color:#111;text-align:center}
 .ussd{font-family:monospace;font-size:1.05rem;letter-spacing:.03em}
+
+/* Application Android */
+.steps{padding-left:1.3em;margin:1em 0}.steps li{margin:.4em 0}
+.footer-app{margin:.8em 0}.btn-app{background:var(--or);color:var(--vert)}

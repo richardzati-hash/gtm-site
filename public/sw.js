@@ -1,5 +1,5 @@
 /* Service worker du site GTM : application installable, pages hors connexion et notifications des podcasts */
-var VERSION = "gtm-1798212813";
+var VERSION = "gtm-1798214715";
 var FIREBASE = {};
 var CORE = ["fr/", "fr/index.html", "en/", "en/index.html", "assets/style.css", "assets/site.js", "assets/logo.png", "assets/icone.png", "offline.html"];
 
