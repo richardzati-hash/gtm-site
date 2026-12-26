@@ -259,3 +259,13 @@ a.card .more{color:var(--vert-2);font-weight:700}
 .espace h2{font-size:1.2rem}.paiements{list-style:none;padding:0;margin:0 0 1em}.paiements li{padding:8px 0;border-bottom:1px solid var(--ligne)}
 .p-paye{color:#1f7a43;font-weight:600}.p-a_verifier{color:#6b4f00;font-weight:600}.p-refuse{color:#b3261e;font-weight:600}
 .btn-google{background:#fff;color:#1f1f1f;border:1px solid #747775}
+/* Fil d'actualité (accueil) */
+.fil-liste{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.fil-item{background:#fff;border:1px solid var(--ligne);border-left:4px solid var(--or);border-radius:var(--rayon);padding:14px 16px}
+.fil-item h3{margin:.15em 0 .3em;font-size:1.08rem}
+.fil-item h3 a{color:inherit;text-decoration:none}
+.fil-meta{font-size:.82rem;color:var(--gris);margin:0}
+.fil-desc{margin:.2em 0 .4em}
+.fil-item audio{width:100%;margin:.3em 0}
+.fil-item .ep-actions{margin:.3em 0 0}
+.fil-tout{margin-top:14px}
