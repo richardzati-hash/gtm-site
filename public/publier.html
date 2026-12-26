@@ -47,8 +47,11 @@ details summary{cursor:pointer;color:var(--vert-2);font-weight:600}
     <div class="step" id="s-pass">
       <h2>Votre code d'auteur <span class="en">Your author code</span></h2>
       <input type="text" id="p-pass" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="GTM-XXXX-XXXX">
-      <p class="small" style="margin:.5em 0 0">Il est gardé sur ce téléphone, vous ne le taperez qu'une fois. <span class="en">It is kept on this phone, you type it only once.</span></p>
+      <button type="button" class="big main" id="b-entrer" style="margin-top:12px">Entrer <span class="en" style="color:#fff">Enter</span></button>
+      <p class="small" style="margin:.5em 0 0">Il est gardé sur ce téléphone jusqu'à ce que vous touchiez « Se déconnecter ». <span class="en">It stays on this phone until you tap "Sign out".</span></p>
+      <div class="status" id="pass-msg" role="status" hidden></div>
     </div>
+    <p class="small" id="s-who" hidden style="text-align:center;margin:-4px 0 16px">Connecté : <b id="who"></b> · <a href="#" id="logout">Se déconnecter</a> · <a href="gestion.html" id="l-gest" hidden>Maintenance</a><span class="en">Signed in · Sign out</span></p>
 
     <div class="onglets" role="tablist" aria-label="Langue de la capsule">
       <button type="button" class="big" role="tab" data-onglet="fr" aria-pressed="true">Français<span class="pastille" id="pa-fr" hidden>✓</span></button>
@@ -109,8 +112,37 @@ details summary{cursor:pointer;color:var(--vert-2);font-weight:600}
   var C = window.GTM || {};
   var $ = function (id) { return document.getElementById(id); };
   var MAX = 30 * 1024 * 1024;
-  $("p-pass").value = localStorage.getItem("gtm-pub") || "";
-  if ($("p-pass").value) $("s-pass").hidden = true;
+  // Le code reste sur ce téléphone jusqu'à « Se déconnecter ». Le code de Maintenance sert aussi ici.
+  function connecte(nom, droits) {
+    $("s-pass").hidden = true; $("s-who").hidden = false; $("who").textContent = nom || "";
+    $("l-gest").hidden = !(droits && droits.length && !(droits.length === 1 && droits[0] === "publier"));
+  }
+  function verifier(code, silencieux) {
+    if (!C.api || !code) return;
+    var m = $("pass-msg");
+    if (!silencieux) { m.hidden = false; m.className = "status wait"; m.textContent = "Un instant…"; }
+    fetch(C.api, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "login", code: code }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var droits = d.droits || [];
+        if (d.ok && (droits.indexOf("*") >= 0 || droits.indexOf("publier") >= 0)) {
+          localStorage.setItem("gtm-pub", code); $("p-pass").value = code; m.hidden = true; connecte(d.nom, droits);
+        } else if (d.ok) {
+          m.hidden = false; m.className = "status err"; m.textContent = "Ce code ne permet pas de publier. Demandez un code d'auteur. · This code cannot publish.";
+        } else {
+          localStorage.removeItem("gtm-pub"); $("s-pass").hidden = false; $("s-who").hidden = true;
+          m.hidden = false; m.className = "status err"; m.textContent = "Ce code n'est pas reconnu. Vérifiez-le. · This code is not recognised.";
+        }
+      }).catch(function () { if (!silencieux) { m.hidden = false; m.className = "status err"; m.textContent = "La connexion a été coupée. Réessayez. · The connection dropped."; } });
+  }
+  var garde = localStorage.getItem("gtm-pub") || localStorage.getItem("gtm-ctrl") || "";
+  if (garde) { $("p-pass").value = garde; $("s-pass").hidden = true; $("s-who").hidden = false; verifier(garde, true); }
+  $("b-entrer").onclick = function () { verifier($("p-pass").value.trim(), false); };
+  $("p-pass").onkeydown = function (e) { if (e.key === "Enter") verifier(this.value.trim(), false); };
+  $("logout").onclick = function (e) {
+    e.preventDefault(); localStorage.removeItem("gtm-pub"); localStorage.removeItem("gtm-ctrl");
+    $("p-pass").value = ""; $("s-who").hidden = true; $("s-pass").hidden = false; $("pass-msg").hidden = true;
+  };
 
   // Deux onglets : chaque langue garde son propre enregistrement, son titre et son état
   var onglets = document.querySelectorAll("[data-onglet]");

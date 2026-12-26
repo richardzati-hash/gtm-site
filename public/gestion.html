@@ -165,7 +165,7 @@ table.list th,table.list td{border-bottom:1px solid var(--ligne);padding:7px 6px
 <script>
 (function () {
   var C = window.GTM || {}, $ = function (i) { return document.getElementById(i); };
-  var code = sessionStorage.getItem("gtm-ctrl") || "", D = {}, ongletActif = sessionStorage.getItem("gtm-onglet") || "";
+  var code = localStorage.getItem("gtm-ctrl") || sessionStorage.getItem("gtm-ctrl") || "", D = {}, ongletActif = sessionStorage.getItem("gtm-onglet") || "";
   var ETATS = { paye: "payé", en_attente: "en attente", echec: "échoué", expire: "expiré", a_verifier: "à vérifier", rejete: "rejeté" };
   var STATUTS_MEMBRE = ["compte", "demande", "contacté", "membre", "inactif"];
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -183,9 +183,11 @@ table.list th,table.list td{border-bottom:1px solid var(--ligne);padding:7px 6px
     if (!C.api) return say("Le site n'est pas encore relié au Drive.");
     say("Chargement…", true);
     call("overview").then(function (d) {
-      if (!d.ok) { sessionStorage.removeItem("gtm-ctrl"); $("app").hidden = true; $("login").hidden = false; return say("Ce code n'est pas reconnu."); }
+      if (!d.ok) { localStorage.removeItem("gtm-ctrl"); sessionStorage.removeItem("gtm-ctrl"); $("app").hidden = true; $("login").hidden = false; return say("Ce code n'est pas reconnu."); }
       D = d;
-      sessionStorage.setItem("gtm-ctrl", code);
+      // Le code reste sur ce téléphone jusqu'à « Se déconnecter » (choix du propriétaire)
+      localStorage.setItem("gtm-ctrl", code); sessionStorage.removeItem("gtm-ctrl");
+      if (peut("publier")) localStorage.setItem("gtm-pub", code);
       $("login").hidden = true; $("app").hidden = false; say("");
       $("who").textContent = d.nom; $("role").textContent = (d.roles && d.roles[d.role]) || d.role;
       $("l-pub").hidden = !peut("publier");
@@ -302,7 +304,7 @@ table.list th,table.list td{border-bottom:1px solid var(--ligne);padding:7px 6px
     });
   }
   $("b-login").onclick = function () { code = $("code").value.trim().toUpperCase(); load(); };
-  $("logout").onclick = function (e) { e.preventDefault(); sessionStorage.removeItem("gtm-ctrl"); location.reload(); };
+  $("logout").onclick = function (e) { e.preventDefault(); localStorage.removeItem("gtm-ctrl"); localStorage.removeItem("gtm-pub"); sessionStorage.removeItem("gtm-ctrl"); location.reload(); };
   document.addEventListener("change", function (e) {
     var t = e.target;
     if (t.matches("[data-role-of]")) call("setRole", { id: t.getAttribute("data-role-of"), role: t.value }).then(function (d) { say(d.ok ? "Rôle changé." : d.error === "dernier" ? "Il faut garder au moins un contrôleur actif." : "Le changement n'a pas marché.", d.ok); load(); });
